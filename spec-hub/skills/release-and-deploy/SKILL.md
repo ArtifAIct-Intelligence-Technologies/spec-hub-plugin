@@ -77,6 +77,8 @@ A helm PR merges seconds after approval. There is no window to catch a mistake a
 
 ## 6. Env vars
 
+- **Find new ENV from the code, not from memory.** `helm_pr_review` flags ENV that the code going up reads but
+  the target env's values do not set; `pr_env_check` does the same for one app PR across every env.
 - **A new ENV rides the PR that bumps that env's tag.** Otherwise the pod runs on a code fallback and
   nobody can tell "read the ENV" from "fell back". Exceptions: a fix to a wrong value, one forgotten last
   round, and dev, whose tag never changes.

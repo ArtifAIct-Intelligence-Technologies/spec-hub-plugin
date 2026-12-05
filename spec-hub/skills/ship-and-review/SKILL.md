@@ -68,6 +68,11 @@ diff that never changed.
 - **Landing on a release or other deploy-bound branch:** ask whether it goes by PR or direct push.
   Approval of what to land is not approval of how. Deploy config changes always go by PR.
 
+- **A PR whose code reads a new ENV:** call `pr_env_check` (the deploy values repo comes from `team_rules`).
+  Put every row in the PR's ENV table with its state per env. A README line is not a deploy step: a
+  `missing` on dev means a values PR goes with this one (dev has no tag bump to ride on); on the later envs
+  it rides that env's tag bump.
+
 ## 3. Prove it landed
 
 - **After the PR merges** (and again after each deploy), the card and the ticket are behind. Ask the person
@@ -109,7 +114,7 @@ How to write PR titles and descriptions, review comments, replies, tickets and s
   `file:line`. Reviewers see code, not the business.
 - **Reproduce each finding** before you post it. Severity drops when you cannot show a broken case.
 - **Pick lenses by risk:** auth or id lookup, money, migrations, new tests (do they go red if the code
-  breaks), cross-repo contracts (DTO, enum, envelope), blast radius (ENV, deploy order, files from
+  breaks), cross-repo contracts (DTO, enum, envelope), blast radius (ENV: run `pr_env_check`, deploy order, files from
   other work in the diff).
 - **Trace every user-visible constant** (labels, empty-cell text, placeholders) to a spec line or repo
   convention. Unsourced ones go back to the author.
