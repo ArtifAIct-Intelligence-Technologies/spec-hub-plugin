@@ -79,4 +79,10 @@ Move a card (`set_card` with `status`) only when the person tells you to, and on
 on their board (`my_cards` lists them). Do not move cards because work "seems done". Jira stays the source
 for the team's ticket status.
 
+The person rarely remembers to say it, so ask at the moments work changes state: when you start coding, when
+a PR opens, when it merges, and after each deploy to an env. One line, with the proof and both targets, e.g.
+"PR 1249 merged and on dev: move the card to In Dev and the ticket to IN DEV?". On yes, `set_card`, then the Jira ticket
+(only to statuses `team_rules` allows you; with no tool for that move, tell the person which status to set),
+then read both back. Write the proof in Evidence either way.
+
 Everything you write shows on the card's history as done through the person's AI, with the key's name.

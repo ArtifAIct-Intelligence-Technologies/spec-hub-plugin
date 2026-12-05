@@ -21,6 +21,11 @@ branch without the key means a new branch, an amended commit, a second PR and a 
 diff that never changed.
 
 - Read the ticket yourself (skill `code`). Business rules come from Spec Hub with their codes.
+- **The key you were given is a Story?** `jira_get_issue` shows the type, and `jira_start_work` returns
+  `story_warning`. Before the branch, read `team_rules` for where work goes. When the team works on Subtasks,
+  tell the person, open a Subtask under the Story once they agree (skill `local-board`, `jira_create_from_card`
+  with `story=<KEY>`), and use the Subtask key for the branch, commits and PR. A branch named after the Story
+  cannot be renamed once its PR is open.
 - **Ticket type, where it hangs (story, subtask, epic), title shape, and which statuses you may move it
   to** are team rules: read `team_rules` before you open or move a ticket. Never move, comment on or pick
   up a teammate's ticket.
@@ -37,6 +42,7 @@ diff that never changed.
   git -C <repo> fetch -q origin
   git -C <repo> worktree add -b <branch> "<session folder>/.worktrees/<repo>-<KEY>-<desc>" origin/<base>
   ```
+  Run `team_rules` for the repo and the new branch name before this command, not only before the PR.
   The path is `<session folder>/.worktrees/<repo>-<KEY>-<desc>`. If the session folder is itself a git repo,
   add `.worktrees/` to its `.git/info/exclude` (local, never committed).
 - **Clean up when the work ends** (PR merged, or the person says done), and only what you created:
@@ -63,6 +69,11 @@ diff that never changed.
   Approval of what to land is not approval of how. Deploy config changes always go by PR.
 
 ## 3. Prove it landed
+
+- **After the PR merges** (and again after each deploy), the card and the ticket are behind. Ask the person
+  in one line whether to move them, naming both targets, e.g. "PR 1249 merged and on dev: move the card to
+  In Dev and the ticket to IN DEV?". Move only after they say yes, only to statuses `team_rules` allows you,
+  and never backwards (skill `local-board`, Status).
 
 - **After a push**, check the content reached the remote:
   ```bash
