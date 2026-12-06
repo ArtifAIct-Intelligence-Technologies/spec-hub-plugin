@@ -2,6 +2,9 @@
 
 Generated from the Spec Hub plugin skills by tools/build-kit.py. Do not edit by hand.
 
+Kit version: 1.15.0. The Spec Hub MCP says which kit is the latest; if it is newer, tell the person to download the kit again
+from https://spec.artifaict.team/#/connect.
+
 ## Connect the Spec Hub MCP
 
 If your tool can sign in with the browser (OAuth), add the server URL and sign in to Spec Hub when it asks.
@@ -67,6 +70,7 @@ answer came from, name the tools you called (`search_spec`, `get_rule`, ...) and
 | Discussion, answers from the PO, edge cases | `get_thread` |
 | Overview, flows, design notes | `list_docs`, then `get_doc` |
 | What changed together and who decided | `list_crs` |
+| Where the work stands: direction, held cards, plan | `resume` (first in a new session or after a summary) |
 | The person's own cards (Local Board) | `my_cards`, then `get_card` |
 | Team boards | `team_board` |
 | A Jira ticket, the person's sprint, JQL | `jira_get_issue`, `jira_my_issues`, `jira_search` (read only) |
@@ -80,8 +84,8 @@ Specs, questions, threads, CRs and team boards are read only here. To change a r
 acknowledge a CR, the person does it on Spec Hub (skill `requirement-change` says how to prepare it). Never
 claim you changed the spec.
 
-The one thing you can write is the person's own Local Board (`create_card`, `write_section`, `set_card`).
-Use it as your memory across sessions; skill `local-board` says how.
+The one thing you can write is the person's own Local Board (`create_card`, `write_section`, `set_card`) and their
+direction lines (`focus_set`). Use them as your memory across sessions and tools; skill `local-board` says how.
 
 ### How to talk about it
 
@@ -876,9 +880,24 @@ person's own Local Board cards. The PO's text in Jira is never edited from here.
 
 ### Start of every session that continues work
 
-1. `my_cards` to find the card (it also lists the board's columns), then `get_card` for the full text.
-2. Continue from what the card says. If the card and the chat disagree, the card wins; ask the person.
+1. `resume` first: the person's current direction, the cards they hold with the plan, recent decisions and open
+   questions, built by the server from what was saved. Then `get_card` for the full text of the card you work on.
+2. Continue from what `resume` and the card say. If they and the chat or a summary disagree, the saved lines win; ask the person.
 3. Never state progress or a status you did not read from the card or hear from the person.
+4. Call `resume` again whenever the conversation was summarized or compacted, or you are unsure what was decided or what comes next.
+   Most people never compact or start a new session on purpose; assume it can happen at any moment.
+
+### Saving what the person says, in the same turn
+
+The chat is gone after a compaction or a switch to another tool. Save before you reply:
+
+- They drop something ("ไม่ต้องทำ sign in ใหม่แล้ว"), say what comes first ("เน้น checkout ก่อน"), or postpone something
+  ("หน้า product detail ทีหลัง"): `focus_set` with kind drop, focus or later, in their words.
+- You agree a plan: write it to the card's Todo with `write_section`, one step per line, `[ ]` open and `[x]` done; tick steps as you finish.
+- A decision about the work: one line in Decisions with who decided and the spec code.
+- Then end your reply with the receipt line `focus_set` returns (`📌 บันทึกแล้ว: ...`), or say in one line what you wrote
+  to the card. The person sees it was kept without knowing anything about context.
+- A direction line stops holding only when the person says so: `focus_set` with close and the line id from `resume`.
 
 ### Knowing when something changed (web, Jira, the PO)
 

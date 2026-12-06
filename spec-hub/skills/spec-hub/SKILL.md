@@ -53,6 +53,7 @@ answer came from, name the tools you called (`search_spec`, `get_rule`, ...) and
 | Discussion, answers from the PO, edge cases | `get_thread` |
 | Overview, flows, design notes | `list_docs`, then `get_doc` |
 | What changed together and who decided | `list_crs` |
+| Where the work stands: direction, held cards, plan | `resume` (first in a new session or after a summary) |
 | The person's own cards (Local Board) | `my_cards`, then `get_card` |
 | Team boards | `team_board` |
 | A Jira ticket, the person's sprint, JQL | `jira_get_issue`, `jira_my_issues`, `jira_search` (read only) |
@@ -66,8 +67,8 @@ Specs, questions, threads, CRs and team boards are read only here. To change a r
 acknowledge a CR, the person does it on Spec Hub (skill `requirement-change` says how to prepare it). Never
 claim you changed the spec.
 
-The one thing you can write is the person's own Local Board (`create_card`, `write_section`, `set_card`).
-Use it as your memory across sessions; skill `local-board` says how.
+The one thing you can write is the person's own Local Board (`create_card`, `write_section`, `set_card`) and their
+direction lines (`focus_set`). Use them as your memory across sessions and tools; skill `local-board` says how.
 
 ## How to talk about it
 

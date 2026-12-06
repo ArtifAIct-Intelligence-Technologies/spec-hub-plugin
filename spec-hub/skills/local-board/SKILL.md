@@ -15,9 +15,24 @@ person's own Local Board cards. The PO's text in Jira is never edited from here.
 
 ## Start of every session that continues work
 
-1. `my_cards` to find the card (it also lists the board's columns), then `get_card` for the full text.
-2. Continue from what the card says. If the card and the chat disagree, the card wins; ask the person.
+1. `resume` first: the person's current direction, the cards they hold with the plan, recent decisions and open
+   questions, built by the server from what was saved. Then `get_card` for the full text of the card you work on.
+2. Continue from what `resume` and the card say. If they and the chat or a summary disagree, the saved lines win; ask the person.
 3. Never state progress or a status you did not read from the card or hear from the person.
+4. Call `resume` again whenever the conversation was summarized or compacted, or you are unsure what was decided or what comes next.
+   Most people never compact or start a new session on purpose; assume it can happen at any moment.
+
+## Saving what the person says, in the same turn
+
+The chat is gone after a compaction or a switch to another tool. Save before you reply:
+
+- They drop something ("ไม่ต้องทำ sign in ใหม่แล้ว"), say what comes first ("เน้น checkout ก่อน"), or postpone something
+  ("หน้า product detail ทีหลัง"): `focus_set` with kind drop, focus or later, in their words.
+- You agree a plan: write it to the card's Todo with `write_section`, one step per line, `[ ]` open and `[x]` done; tick steps as you finish.
+- A decision about the work: one line in Decisions with who decided and the spec code.
+- Then end your reply with the receipt line `focus_set` returns (`📌 บันทึกแล้ว: ...`), or say in one line what you wrote
+  to the card. The person sees it was kept without knowing anything about context.
+- A direction line stops holding only when the person says so: `focus_set` with close and the line id from `resume`.
 
 ## Knowing when something changed (web, Jira, the PO)
 
