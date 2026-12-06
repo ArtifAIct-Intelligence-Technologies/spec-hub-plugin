@@ -76,3 +76,16 @@ direction lines (`focus_set`). Use them as your memory across sessions and tools
 - Quote the rule, then explain what it means for the task at hand, with a real example.
 - If two rules seem to disagree, show both codes and ask; do not pick one silently.
 - If a person states a rule that differs from Spec Hub, say which code says otherwise and link it.
+
+## Walking the person through steps
+
+When the person has to do something themselves (update a kit, set up a tool, deploy), they should never have to ask
+twice or scroll up:
+
+1. Give numbered steps from the first answer, not an overview. Each step: the exact command, click or file, using
+   their real tool, system and folder (check it yourself; if you cannot, ask one question first), and what they
+   should see when it worked.
+2. Every time they report back or get stuck, end your reply with the next step in full: "ขั้นที่ 3 จาก 5: ...".
+3. A step changed because of what happened on their machine: send the whole list again, mark the done steps and
+   say which step changed.
+4. Long work across sessions: keep the steps in the card's Todo so a new session continues from the same step.
