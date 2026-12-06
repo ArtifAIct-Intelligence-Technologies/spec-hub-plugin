@@ -9,9 +9,14 @@ if [ "$1" = "start" ] && [ -n "${CLAUDE_PLUGIN_ROOT:-}" ]; then
   mine=$(sed -n 's/.*"version": *"\([0-9][0-9.]*\)".*/\1/p' "$CLAUDE_PLUGIN_ROOT/.claude-plugin/plugin.json" 2>/dev/null | head -n 1)
   latest=$(curl -fsS -m 2 "${SPEC_HUB_KIT_URL:-https://spec.artifaict.team/kit-version.json}" 2>/dev/null | sed -n 's/.*"plugin": *"\([0-9][0-9.]*\)".*/\1/p')
   if [ -n "$mine" ] && [ -n "$latest" ] && [ "$mine" != "$latest" ] && [ "$(printf '%s\n%s\n' "$mine" "$latest" | sort -V | tail -n 1)" = "$latest" ]; then
+    case "$CLAUDE_PLUGIN_ROOT" in
+      */plugins/synced/*)
+        echo "Spec Hub: the installed spec-hub plugin is $mine and the latest is $latest. It was installed through claude.ai (Customize > Plugins), so claude plugin update cannot update it and says it is not installed; claude.ai brings the new version by itself, sometimes a day or more later. Tell the person, in their language, only if they ask about versions or a skill seems out of date: nothing to run, and never claude plugin install on top (two copies would load). The Spec Hub tools are already the latest, because they run on the server."
+        synced=1 ;;
+    esac
     mp=$(printf '%s' "$CLAUDE_PLUGIN_ROOT" | sed -n 's#.*/plugins/cache/\([^/]*\)/.*#\1#p')
     case "$mp" in ""|*[!A-Za-z0-9._-]*) mp="spec-hub" ;; esac
-    echo "Spec Hub: the installed spec-hub plugin is $mine and the latest is $latest. Tell the person, in their language, and ask whether you should update it for them now. If they say yes, run: claude plugin marketplace update $mp && claude plugin update spec-hub@$mp and then ask them to type /reload-plugins in this session, which loads the new version and keeps this conversation (no new session needed). If their Claude Code has no /reload-plugins, they can type /exit and run claude --continue to come back to this same conversation. If they say no, give them that command to run later. To stop doing this by hand: /plugin, Marketplaces tab, choose $mp, turn on auto-update. If they installed it from claude.ai (Customize > Plugins), it updates by itself."
+    [ -n "${synced:-}" ] || echo "Spec Hub: the installed spec-hub plugin is $mine and the latest is $latest. Tell the person, in their language, and ask whether you should update it for them now. If they say yes, run: claude plugin marketplace update $mp && claude plugin update spec-hub@$mp and then ask them to type /reload-plugins in this session, which loads the new version and keeps this conversation (no new session needed). If their Claude Code has no /reload-plugins, they can type /exit and run claude --continue to come back to this same conversation. If they say no, give them that command to run later. To stop doing this by hand: /plugin, Marketplaces tab, choose $mp, turn on auto-update."
   fi
 fi
 token=$(head -n 1 "$dir/feed" 2>/dev/null | tr -d '[:space:]')

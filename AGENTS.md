@@ -2,7 +2,7 @@
 
 Generated from the Spec Hub plugin skills by tools/build-kit.py. Do not edit by hand.
 
-Kit version: 1.15.0. The Spec Hub MCP says which kit is the latest; if it is newer, tell the person to download the kit again
+Kit version: 1.15.1. The Spec Hub MCP says which kit is the latest; if it is newer, tell the person to download the kit again
 from https://spec.artifaict.team/#/connect.
 
 ## Connect the Spec Hub MCP
@@ -893,6 +893,10 @@ The chat is gone after a compaction or a switch to another tool. Save before you
 
 - They drop something ("ไม่ต้องทำ sign in ใหม่แล้ว"), say what comes first ("เน้น checkout ก่อน"), or postpone something
   ("หน้า product detail ทีหลัง"): `focus_set` with kind drop, focus or later, in their words.
+- Not sure what they mean (which rule, which page)? Save their words first, then ask. When they answer, close that line
+  and add a clearer one. If they close the chat while you wait, the words are still kept.
+- This project has its own notes, spec or hooks? Write there too, but `focus_set` still comes first: other tools and
+  sessions read Spec Hub, not this folder.
 - You agree a plan: write it to the card's Todo with `write_section`, one step per line, `[ ]` open and `[x]` done; tick steps as you finish.
 - A decision about the work: one line in Decisions with who decided and the spec code.
 - Then end your reply with the receipt line `focus_set` returns (`📌 บันทึกแล้ว: ...`), or say in one line what you wrote
