@@ -33,6 +33,9 @@ The chat is gone after a compaction or a switch to another tool. Save before you
 - This project has its own notes, spec or hooks? Write there too, but `focus_set` still comes first: other tools and
   sessions read Spec Hub, not this folder.
 - You agree a plan: write it to the card's Todo with `write_section`, one step per line, `[ ]` open and `[x]` done; tick steps as you finish.
+- A big or risky plan (migration or an API between services, two or more repos, over 400 lines or 15 files,
+  money, permissions or login): before coding, have a new agent that has not seen this chat read the card and
+  the spec codes and say what is missing; give it no summary of yours (PO-127).
 - A decision about the work: one line in Decisions with who decided and the spec code.
 - Then end your reply with the receipt line `focus_set` returns (`📌 บันทึกแล้ว: ...`), or say in one line what you wrote
   to the card. The person sees it was kept without knowing anything about context.

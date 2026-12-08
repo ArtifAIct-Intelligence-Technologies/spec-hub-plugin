@@ -53,6 +53,9 @@ A `mandatory` rule always applies. These come on top of section 3, not instead o
    pass `since_commit` = `changed_since_last_review.from_commit` so you read only what changed.
    Read the most important file first (Google's order: big picture, main part, the rest). Read tests to
    learn the intent.
+   When the file list has `fresh_review.needed`, or the work spans two or more repos, you are the wrong
+   reviewer if you helped write it or saw its author's chat: hand the review to a new agent with only the
+   PR url and the spec codes (never your summary), or ask the person to open a new session (PO-127).
 6. **The real code around it.** `git fetch` the repo on this machine and read `origin/<target>`; a diff
    hides callers, other implementations and the DTO on the other side. Never check out over someone's work.
 

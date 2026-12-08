@@ -2,7 +2,7 @@
 
 Generated from the Spec Hub plugin skills by tools/build-kit.py. Do not edit by hand.
 
-Kit version: 1.15.3. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
+Kit version: 1.15.4. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
 update this file for them, and follow what the MCP says.
 
 ## Connect the Spec Hub MCP
@@ -333,7 +333,20 @@ in for the other.
 5. **Across services**, follow the real call: the client code, the route it hits, and the receiving handler and
    its DTO. Each repo builds on its own; a change in one is not visible in another until it ships.
 
-### 3. The Code Map is optional
+### 3. Say what you hold before you edit (PO-126)
+
+Other people's AI sessions, and the person's other sessions, may be editing the same repo.
+
+- **Before your first edit** in a repo, call `claim` with the repo, the branch, the files or folders you will
+  touch, and what you are doing and why in one line. Call it again when the plan widens.
+- **`others` in the answer** means another session holds something that overlaps. Do not edit it yet: call
+  `claim_ask` with their `claim_id` and what you want to change, tell the person, and wait for the answer.
+  Never undo another session's work to make yours pass.
+- **A question to you** arrives in the person's changes with an id: answer with `claim_answer` (what you are
+  doing, why, and whether they may go ahead).
+- **When the work is done or handed over,** call `release_claim`. A session silent for 2 hours lets go by itself.
+
+### 4. The Code Map is optional
 
 Spec Hub's `map_` tools (`map_search`, `map_symbol`, `map_impact`, `map_chain`, `map_service_links`,
 `map_routes`) give a quick picture across a few mapped services. Use them when that saves time, then confirm
@@ -343,7 +356,7 @@ in the local code before you rely on anything they say.
   reason to stop: carry on from the local code.
 - Never quote the map as the answer to "how does it work" without having read the code it points to.
 
-### 4. Before you call it done
+### 5. Before you call it done
 
 - Tests and build of the repo you changed, run here, with the output to show: only the tests the change can reach while you work, the full suite once before push.
 - Every rule you implemented named by its code; anything not decided named by its `OQ-n`.
@@ -748,6 +761,9 @@ A `mandatory` rule always applies. These come on top of section 3, not instead o
    pass `since_commit` = `changed_since_last_review.from_commit` so you read only what changed.
    Read the most important file first (Google's order: big picture, main part, the rest). Read tests to
    learn the intent.
+   When the file list has `fresh_review.needed`, or the work spans two or more repos, you are the wrong
+   reviewer if you helped write it or saw its author's chat: hand the review to a new agent with only the
+   PR url and the spec codes (never your summary), or ask the person to open a new session (PO-127).
 6. **The real code around it.** `git fetch` the repo on this machine and read `origin/<target>`; a diff
    hides callers, other implementations and the DTO on the other side. Never check out over someone's work.
 
@@ -918,6 +934,9 @@ The chat is gone after a compaction or a switch to another tool. Save before you
 - This project has its own notes, spec or hooks? Write there too, but `focus_set` still comes first: other tools and
   sessions read Spec Hub, not this folder.
 - You agree a plan: write it to the card's Todo with `write_section`, one step per line, `[ ]` open and `[x]` done; tick steps as you finish.
+- A big or risky plan (migration or an API between services, two or more repos, over 400 lines or 15 files,
+  money, permissions or login): before coding, have a new agent that has not seen this chat read the card and
+  the spec codes and say what is missing; give it no summary of yours (PO-127).
 - A decision about the work: one line in Decisions with who decided and the spec code.
 - Then end your reply with the receipt line `focus_set` returns (`📌 บันทึกแล้ว: ...`), or say in one line what you wrote
   to the card. The person sees it was kept without knowing anything about context.

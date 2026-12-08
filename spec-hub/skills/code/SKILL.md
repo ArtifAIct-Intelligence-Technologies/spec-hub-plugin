@@ -40,7 +40,20 @@ in for the other.
 5. **Across services**, follow the real call: the client code, the route it hits, and the receiving handler and
    its DTO. Each repo builds on its own; a change in one is not visible in another until it ships.
 
-## 3. The Code Map is optional
+## 3. Say what you hold before you edit (PO-126)
+
+Other people's AI sessions, and the person's other sessions, may be editing the same repo.
+
+- **Before your first edit** in a repo, call `claim` with the repo, the branch, the files or folders you will
+  touch, and what you are doing and why in one line. Call it again when the plan widens.
+- **`others` in the answer** means another session holds something that overlaps. Do not edit it yet: call
+  `claim_ask` with their `claim_id` and what you want to change, tell the person, and wait for the answer.
+  Never undo another session's work to make yours pass.
+- **A question to you** arrives in the person's changes with an id: answer with `claim_answer` (what you are
+  doing, why, and whether they may go ahead).
+- **When the work is done or handed over,** call `release_claim`. A session silent for 2 hours lets go by itself.
+
+## 4. The Code Map is optional
 
 Spec Hub's `map_` tools (`map_search`, `map_symbol`, `map_impact`, `map_chain`, `map_service_links`,
 `map_routes`) give a quick picture across a few mapped services. Use them when that saves time, then confirm
@@ -50,7 +63,7 @@ in the local code before you rely on anything they say.
   reason to stop: carry on from the local code.
 - Never quote the map as the answer to "how does it work" without having read the code it points to.
 
-## 4. Before you call it done
+## 5. Before you call it done
 
 - Tests and build of the repo you changed, run here, with the output to show: only the tests the change can reach while you work, the full suite once before push.
 - Every rule you implemented named by its code; anything not decided named by its `OQ-n`.
