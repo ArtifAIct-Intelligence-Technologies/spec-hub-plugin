@@ -39,7 +39,7 @@ On one round this cut the list by a third. If a teammate says "that one already 
 - **The whole delta ships:** merge `develop` into `release/*`. Nothing gets missed.
 - **Some of it is held:** cherry-pick only what ships.
 - **Into `release/*`, use a merge commit, never squash.** Squash breaks `--is-ancestor`, so tools report
-  shipped work as missing and the next merge invents conflicts. Ordinary PRs into develop may squash.
+  shipped work as missing and the next merge invents conflicts. Into develop follow `team_rules`.
 - **Ask PR or direct push** before landing anything on a release branch.
 
 ## 4. Verify a cherry-pick before pushing

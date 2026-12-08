@@ -63,8 +63,15 @@ diff that never changed.
   symlink gets committed and CI's install fails. Stage explicit paths.
 - **Never delete the source branch** after merge, and do not tick "close source branch". One branch often
   feeds two PRs (release and develop), and the branch is the record.
-- **Merging into a release branch: a merge commit, never squash.** Squash breaks ancestry checks and invents
-  conflicts on the next merge. Pick it in the merge dialog. Ordinary PRs into develop may squash as usual.
+- **Merge style comes from `team_rules`.** Into a release branch always a merge commit, never squash: squash
+  breaks ancestry checks and invents conflicts on the next merge. Into develop follow the team's rule; many
+  teams want a merge commit there too. The merge dialog may default to squash, so pick it every time.
+- **Merging several PRs:** call `merge_plan` first. It gives the order (backend, then the services in the
+  middle, then frontend), which PR waits for another's rollout, how far each is behind develop, conflicts,
+  bot verdicts and pipelines. For two PRs in one repo that touch the same files it gives a `git merge-tree`
+  command: run it in your clone and report the real result; no clone means say it was not checked.
+- **After a PR merges,** call `merge_check` with the repo and PR id. One parent means squash or fast
+  forward: tell the person what follows (false conflicts on the branch, release tools saying not shipped).
 - **Landing on a release or other deploy-bound branch:** ask whether it goes by PR or direct push.
   Approval of what to land is not approval of how. Deploy config changes always go by PR.
 
