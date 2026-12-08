@@ -2,7 +2,7 @@
 
 Generated from the Spec Hub plugin skills by tools/build-kit.py. Do not edit by hand.
 
-Kit version: 1.15.4. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
+Kit version: 1.15.5. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
 update this file for them, and follow what the MCP says.
 
 ## Connect the Spec Hub MCP
@@ -742,6 +742,10 @@ A `mandatory` rule always applies. These come on top of section 3, not instead o
   `SPEC_HUB_KEY` is a key the person made on Spec Hub (เชื่อม AI ของคุณ) and put in their shell environment;
   never print it or write it into a file. If it is not set, ask the person to set it, or skip the watcher. Other
   tools (Codex, Cursor): run the same loop in a terminal and start a review when it exits.
+- **Pick what to follow:** only PRs the person follows are re-checked, and only while the watcher above runs
+  (each at most every 2.5 minutes). `pr_list` fetches the open PRs that match their rules or ask them to review;
+  offer the ones worth following and call `pr_follow` for each they choose (`on: false` stops). Merged or
+  declined PRs leave the list by themselves. On the web this is the ติดตาม PR tab.
 - **Take an item:** `pr_queue` lists items with their `reasons`; `pr_take {id}` claims one and returns the PR,
   only the comments new since your last review, what changed, the person's `settings`, and `seen`.
 - **After you open your own PR,** call `pr_announce` so everyone whose rules match gets it at once.
