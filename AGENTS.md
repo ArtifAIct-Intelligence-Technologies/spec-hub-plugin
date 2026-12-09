@@ -2,7 +2,7 @@
 
 Generated from the Spec Hub plugin skills by tools/build-kit.py. Do not edit by hand.
 
-Kit version: 1.18.0. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
+Kit version: 1.19.0. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
 update this file for them, and follow what the MCP says.
 
 ## Connect the Spec Hub MCP
@@ -1147,6 +1147,14 @@ each half from git and splice; never retype.
 ### 5. Before opening any helm PR
 
 A helm PR merges seconds after approval. There is no window to catch a mistake afterwards.
+
+- **Scan the round first.** Call `release_scan` with the round, the env it goes to next and the helm repo
+  (team_rules says which). It compares what the env runs with the round's release branch on the server and
+  lists new ENV, migrations, API routes, scripts and squash commits. New ENV and new scripts block until
+  someone answers them; routes are to follow up (allowlist asked, or not needed and why). Answer with
+  `release_fact_answer` only what the person did or confirmed (the script ran at 21:10, the route is in the
+  allowlist, ticket X); never guess. `release_facts` tells whether the helm PR may open (a scan younger than
+  30 minutes and no unanswered blocker). The person sees the same on the round's ความครบ tab.
 
 - **The deployed state lives on the env's own branch** of the helm repo. Read
   `git show origin/<env>:<path>/value-<env>.yml`; the file on the editing branch can be months stale. It
