@@ -2,7 +2,7 @@
 
 Generated from the Spec Hub plugin skills by tools/build-kit.py. Do not edit by hand.
 
-Kit version: 1.22.0. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
+Kit version: 1.22.1. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
 update this file for them, and follow what the MCP says.
 
 ## Connect the Spec Hub MCP
@@ -53,6 +53,11 @@ If the Spec Hub MCP is missing, fails, or asks to sign in again, stop and tell t
 Do not answer about rules, plans or status from local files, earlier chat or memory in its place, and do not
 edit plan or spec files while it is down. Local copies can be behind the web. When the person asks where an
 answer came from, name the tools you called (`search_spec`, `get_rule`, ...) and the rule links.
+
+When a Spec Hub tool that writes (`pr_open`, `pr_comment`, `pr_decide`, `set_card`, `create_card`,
+`write_section`, ...) fails, retry it once. If it fails again, stop, show the person the error, and send it
+with `feedback_create`. Never do the same thing another way: no browser, no Bitbucket or Jira page, no direct
+API call or `curl`. Those skip the team rules and checks the tool runs, and the person did not agree to them.
 
 ### Before you answer, code, test or plan
 

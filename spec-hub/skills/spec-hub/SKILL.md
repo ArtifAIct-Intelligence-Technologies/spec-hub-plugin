@@ -37,6 +37,11 @@ Do not answer about rules, plans or status from local files, earlier chat or mem
 edit plan or spec files while it is down. Local copies can be behind the web. When the person asks where an
 answer came from, name the tools you called (`search_spec`, `get_rule`, ...) and the rule links.
 
+When a Spec Hub tool that writes (`pr_open`, `pr_comment`, `pr_decide`, `set_card`, `create_card`,
+`write_section`, ...) fails, retry it once. If it fails again, stop, show the person the error, and send it
+with `feedback_create`. Never do the same thing another way: no browser, no Bitbucket or Jira page, no direct
+API call or `curl`. Those skip the team rules and checks the tool runs, and the person did not agree to them.
+
 ## Before you answer, code, test or plan
 
 1. **Search first.** `search_spec` with the words the person used (any language the spec is written in). If the Epic is
