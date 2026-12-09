@@ -67,6 +67,11 @@ A helm PR merges seconds after approval. There is no window to catch a mistake a
   30 minutes, no unanswered blocker and no unbound ticket) and lists merged tickets with no round yet. Bind
   them with `release_bind` only to the round the person names; moving a bound ticket needs their reason.
   The person sees the same on the round's ความครบ tab.
+- **Open the helm PR with `pr_open`.** A PR into an env branch of a helm repo that an open round was scanned
+  for opens only when that round is ready; otherwise `pr_open` answers `refused` with why. Fix what it says
+  and call it again; never open the PR in Bitbucket to get around it (the next scan turns the round red until
+  someone says why). What the scan cannot find (an extra step after deploy, why the round slipped) goes in
+  with `release_note`, in the person's words.
 
 - **The deployed state lives on the env's own branch** of the helm repo. Read
   `git show origin/<env>:<path>/value-<env>.yml`; the file on the editing branch can be months stale. It
