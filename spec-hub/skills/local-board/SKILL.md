@@ -97,7 +97,9 @@ the card refers to changes, the ticket moves in Jira. Do not re-read every card 
    under that epic: when one covers the card, call again with `story=<KEY>` so it becomes a Subtask under it
    (PO-74). Call with `confirm: true` only after they say yes. Ask for the epic key; never guess one. A card that
    already has a key is never created twice. When they start the work, `jira_start_work` moves the ticket and
-   its story to In Progress together.
+   its story to In Progress together. Later moves go through `jira_move` (IN DEV after the merge and dev rollout, then
+   IN QA, IN UAT): preview first, `confirm: true` after they say yes. Never move a ticket backwards or into a
+   PO or QA status; never ask the person to change Jira by hand while this tool exists.
 6. **Before you finish**, make sure everything worked out in the chat is on a card. Say which cards you
    wrote.
 
