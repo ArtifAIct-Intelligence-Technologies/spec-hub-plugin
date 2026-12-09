@@ -2,7 +2,7 @@
 
 Generated from the Spec Hub plugin skills by tools/build-kit.py. Do not edit by hand.
 
-Kit version: 1.21.0. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
+Kit version: 1.22.0. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
 update this file for them, and follow what the MCP says.
 
 ## Connect the Spec Hub MCP
@@ -39,6 +39,12 @@ conventions, ticket and branch formats, Jira workflow, deploy steps, network all
 team rules on Spec Hub. Call `team_rules` (with the repo, branch and stage when you have them) before you
 write code, open a ticket, cut a branch, open or review a PR, or deploy, and follow every rule it
 returns; cite its code. A team rule beats any habit or general advice in these skills.
+
+Each rule says what enforces it (`enforced_by`). `text` means nothing checks it but you and the reviewer.
+When the person corrects your work because it broke a team rule, tell them you will record it, then call
+`rule_slip` with the code, the ticket and a short summary in their words. Rules that keep slipping get
+turned into an automatic check by the lead. Review comments through `pr_comment` / `pr_decide` that cite
+a code are counted by themselves, so do not record those again.
 
 ### When Spec Hub cannot be reached
 
