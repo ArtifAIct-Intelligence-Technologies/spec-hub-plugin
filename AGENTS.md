@@ -2,7 +2,7 @@
 
 Generated from the Spec Hub plugin skills by tools/build-kit.py. Do not edit by hand.
 
-Kit version: 1.17.0. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
+Kit version: 1.18.0. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
 update this file for them, and follow what the MCP says.
 
 ## Connect the Spec Hub MCP
@@ -680,6 +680,9 @@ How to write PR titles and descriptions, review comments, replies, tickets and s
   `pr_take` or `pr_review_url` for your own PR; those put it in your review queue as a reviewer.
 - **One PR template.** Before `pr_open`, read `team_rules` for the repo: a repo or team PR template wins, otherwise the
   `human-writing` order. Never combine it with a personal or older template.
+- **Evidence before the PR.** Save each real run on the card with `evidence_add` before `pr_open`: the PR gets the
+  card's evidence table (five slots, result and where it came from) at the end of its description by itself. After
+  new commits or new evidence, run again, save, and call `pr_announce`: it refreshes that table in place.
 - **Every PR has a ticket key** in its title, `<type>: <KEY> — <what it does>`, like the commit. No key, no PR:
   ask for the ticket first.
 - **No local paths** to private notes in tickets or PRs. Quote the content instead.
