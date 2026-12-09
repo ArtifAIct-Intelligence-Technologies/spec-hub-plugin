@@ -64,7 +64,9 @@ A helm PR merges seconds after approval. There is no window to catch a mistake a
   someone answers them; routes are to follow up (allowlist asked, or not needed and why). Answer with
   `release_fact_answer` only what the person did or confirmed (the script ran at 21:10, the route is in the
   allowlist, ticket X); never guess. `release_facts` tells whether the helm PR may open (a scan younger than
-  30 minutes and no unanswered blocker). The person sees the same on the round's ความครบ tab.
+  30 minutes, no unanswered blocker and no unbound ticket) and lists merged tickets with no round yet. Bind
+  them with `release_bind` only to the round the person names; moving a bound ticket needs their reason.
+  The person sees the same on the round's ความครบ tab.
 
 - **The deployed state lives on the env's own branch** of the helm repo. Read
   `git show origin/<env>:<path>/value-<env>.yml`; the file on the editing branch can be months stale. It
