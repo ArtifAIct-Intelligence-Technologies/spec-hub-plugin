@@ -53,6 +53,7 @@ answer came from, name the tools you called (`search_spec`, `get_rule`, ...) and
 | Discussion, answers from the PO, edge cases | `get_thread` |
 | Overview, flows, design notes | `list_docs`, then `get_doc` |
 | What changed together and who decided | `list_crs` |
+| Which screens a user walks, the rules on each, the tests that prove each rule | `feature_map` (`rule` or `screen` to narrow it) |
 | Where the work stands: direction, held cards, plan | `resume` (first in a new session or after a summary) |
 | The person's own cards (Local Board) | `my_cards`, then `get_card` |
 | Team boards | `team_board` |
@@ -69,6 +70,11 @@ claim you changed the spec.
 
 The one thing you can write is the person's own Local Board (`create_card`, `write_section`, `set_card`) and their
 direction lines (`focus_set`). Use them as your memory across sessions and tools; skill `local-board` says how.
+
+You may also draft an Epic's feature map with `feature_map_propose`: screens per app and journey in the order a user
+walks them, read from its stories, and which rule each screen or test covers. Read `feature_map` first. Everything you
+propose waits until a person who may edit the Epic says yes on the map page; say `source` (the stories you read), and
+never re-propose a link someone rejected. A rule with no screen (API only) links to a test only.
 
 ## How to talk about it
 

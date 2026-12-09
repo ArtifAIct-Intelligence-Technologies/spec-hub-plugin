@@ -25,6 +25,9 @@ then **take the fix out and watch it fail again with the same message.**
 
 ## 2. What to test
 
+- **Start from the feature map.** `feature_map` with the rule code says which screen to walk and which tests already
+  prove it; a rule linked to no test is the gap. After writing a test for a rule, propose the link with
+  `feature_map_propose` (`test_repo`, `test_path`, `test_name`) so a person can confirm it.
 - **The empty collection** for every loop inside a validator. Zero items means zero checks and "valid".
   Test both "sent an empty list" and "did not send the field".
 - **Every DB `CHECK` and `UNIQUE`** on the table a validator guards. List them from the migration, not from
