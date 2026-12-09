@@ -76,6 +76,12 @@ the card refers to changes, the ticket moves in Jira. Do not re-read every card 
      R1 costly to undo; R2 easy), how to roll back, and any data that leaves the team (screenshots, exports).
    - DoD: the checks this card needs (tests, which gate, which env, spec still matches).
    - Evidence: the commands you ran with their real output, screenshots, links. Empty Evidence means not done.
+     Also save each real run with `evidence_add` into the card's five evidence slots (test, screenshot, video,
+     log from the real system, prod_check): the exact command, exit code, env, commit and the real output, or
+     files you then upload with the url it returns (curl PUT). A summary alone does not count; never save a run
+     you did not do. A slot that does not apply gets `evidence_skip` with the reason, only when the person
+     agrees. `evidence_status` says what is missing or stale (run on an older commit than the open PR head):
+     run those again before asking to move the card to Done.
    - Waiting: who or what the work waits for.
    - Decisions: append only, one line per decision with who decided and the spec code (the date is added for you).
    - Note: anything else worth keeping.
