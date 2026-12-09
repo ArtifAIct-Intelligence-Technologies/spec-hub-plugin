@@ -96,6 +96,7 @@ diff that never changed.
   A push succeeds with zero commits if the commit step was skipped.
 - **Before pushing more commits to a PR, check it is still open.** A merged PR ignores them silently.
 - "I edited the file" is not done. Done is the output: tests, build, and the change seen running.
+- **Say which existing tests you edited** in the done report and the PR description (skill `test`, PO-175).
 
 ## 4. Writing where teammates read
 

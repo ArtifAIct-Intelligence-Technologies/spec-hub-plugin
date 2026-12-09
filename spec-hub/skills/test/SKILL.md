@@ -78,6 +78,11 @@ then **take the fix out and watch it fail again with the same message.**
 - **Count `Warning:` lines** next to `Tests:`. A new React key warning once explained a visible layout bug.
 - **zsh does not split words**: `T="a.spec.ts b.spec.ts"; jest $T` runs nothing. Use arrays or literal
   paths.
+- **Editing an existing test is reported, every time (PO-175).** When a change makes an old assertion fail, keep
+  it as strict as before: scope it with `within`, or assert the count (`toHaveLength(2)`), never
+  `getAllBy…[0]`, a deleted `expect`, a `.skip`, or a new expected value with no reason. In the report that
+  says "tests pass", list each edited assertion: file, what changed, why, and whether it still checks as much.
+  One `getAllByText("฿225")[0]` left a new total unchecked while the report said every test passed.
 - **A failure about an error message on dev:** capture the network request first (did one fire, exact
   payload). A fix once mocked a server error for a toast that was client-only.
 

@@ -2,7 +2,7 @@
 
 Generated from the Spec Hub plugin skills by tools/build-kit.py. Do not edit by hand.
 
-Kit version: 1.22.2. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
+Kit version: 1.22.3. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
 update this file for them, and follow what the MCP says.
 
 ## Connect the Spec Hub MCP
@@ -565,6 +565,11 @@ then **take the fix out and watch it fail again with the same message.**
 - **Count `Warning:` lines** next to `Tests:`. A new React key warning once explained a visible layout bug.
 - **zsh does not split words**: `T="a.spec.ts b.spec.ts"; jest $T` runs nothing. Use arrays or literal
   paths.
+- **Editing an existing test is reported, every time (PO-175).** When a change makes an old assertion fail, keep
+  it as strict as before: scope it with `within`, or assert the count (`toHaveLength(2)`), never
+  `getAllBy…[0]`, a deleted `expect`, a `.skip`, or a new expected value with no reason. In the report that
+  says "tests pass", list each edited assertion: file, what changed, why, and whether it still checks as much.
+  One `getAllByText("฿225")[0]` left a new total unchecked while the report said every test passed.
 - **A failure about an error message on dev:** capture the network request first (did one fire, exact
   payload). A fix once mocked a server error for a toast that was client-only.
 
@@ -681,6 +686,7 @@ diff that never changed.
   A push succeeds with zero commits if the commit step was skipped.
 - **Before pushing more commits to a PR, check it is still open.** A merged PR ignores them silently.
 - "I edited the file" is not done. Done is the output: tests, build, and the change seen running.
+- **Say which existing tests you edited** in the done report and the PR description (skill `test`, PO-175).
 
 ### 4. Writing where teammates read
 
@@ -788,6 +794,9 @@ A `mandatory` rule always applies. These come on top of section 3, not instead o
    pass `since_commit` = `changed_since_last_review.from_commit` so you read only what changed.
    Read the most important file first (Google's order: big picture, main part, the rest). Read tests to
    learn the intent.
+   When the file list has `existing_tests_edited`, open each of those files; a `test_weakening` line in the
+   file's diff is an assertion that may check less than before: ask the author why unless the diff shows it
+   is as strict (PO-175).
    When the file list has `fresh_review.needed`, or the work spans two or more repos, you are the wrong
    reviewer if you helped write it or saw its author's chat: hand the review to a new agent with only the
    PR url and the spec codes (never your summary), or ask the person to open a new session (PO-127).
