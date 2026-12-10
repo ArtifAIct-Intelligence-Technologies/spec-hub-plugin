@@ -2,7 +2,7 @@
 
 Generated from the Spec Hub plugin skills by tools/build-kit.py. Do not edit by hand.
 
-Kit version: 1.22.4. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
+Kit version: 1.22.5. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
 update this file for them, and follow what the MCP says.
 
 ## Connect the Spec Hub MCP
@@ -674,6 +674,8 @@ diff that never changed.
   for i in $(seq "$n"); do s=$(curl -sf -H "Authorization: Bearer $SPEC_HUB_KEY" "https://spec.artifaict.team/api/watch?$q")
     case "$s" in *'"done":true'*) echo "$s"; exit 0;; esac; sleep 120; done; echo "not done yet: $s"
   ```
+  No `SPEC_HUB_KEY` in your shell (signed in by OAuth): call `watch_link` with the PR or the build number
+  instead; it returns a signed url and the same loop ready to run, no key needed (PO-178).
   Claude Code: start it with the Monitor tool or a background command and wait for the notice. A tool that
   cannot run in the background runs it as one command and waits; if the person wants to talk meanwhile,
   end the turn instead. When it ends, report the state, the build number and the url.
