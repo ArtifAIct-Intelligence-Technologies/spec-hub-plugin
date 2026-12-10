@@ -2,7 +2,7 @@
 
 Generated from the Spec Hub plugin skills by tools/build-kit.py. Do not edit by hand.
 
-Kit version: 1.22.3. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
+Kit version: 1.22.4. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
 update this file for them, and follow what the MCP says.
 
 ## Connect the Spec Hub MCP
@@ -662,6 +662,21 @@ diff that never changed.
   command: run it in your clone and report the real result; no clone means say it was not checked.
 - **After a PR merges,** call `merge_check` with the repo and PR id. One parent means squash or fast
   forward: tell the person what follows (false conflicts on the branch, release tools saying not shipped).
+- **Waiting is not polling (PO-176).** Never call `bb_pr`, `bb_pipelines`, `bb_pr_comments` or `pr_diff`
+  again and again to wait. Spec Hub answers the 4th same call within 10 minutes from the last answer
+  without asking Bitbucket. Waiting on a person (merge, approve, a build step only a lead can click): end
+  your turn and tell them the exact words to send back, e.g. "merge 470 แล้ว".
+- **Waiting on a merge or a pipeline: run the watch loop (PO-177)** in the background, not your own calls.
+  It asks Spec Hub every 2 minutes and ends when the PR is merged or declined, or the pipeline is done:
+  ```bash
+  # kind=pr&id=<PR> (2 hours max) or kind=pipeline&build=<build number> (30 minutes max: n=15)
+  n=60; q="kind=pr&repo=<repo>&id=<id>"
+  for i in $(seq "$n"); do s=$(curl -sf -H "Authorization: Bearer $SPEC_HUB_KEY" "https://spec.artifaict.team/api/watch?$q")
+    case "$s" in *'"done":true'*) echo "$s"; exit 0;; esac; sleep 120; done; echo "not done yet: $s"
+  ```
+  Claude Code: start it with the Monitor tool or a background command and wait for the notice. A tool that
+  cannot run in the background runs it as one command and waits; if the person wants to talk meanwhile,
+  end the turn instead. When it ends, report the state, the build number and the url.
 - **Landing on a release or other deploy-bound branch:** ask whether it goes by PR or direct push.
   Approval of what to land is not approval of how. Deploy config changes always go by PR.
 
@@ -761,6 +776,7 @@ A `mandatory` rule always applies. These come on top of section 3, not instead o
 
 ### 1. Getting work
 
+- **Never poll a PR or a pipeline with repeated calls (PO-176).** To wait for a merge or a build, use the watch loop in ship-and-review (PO-177).
 - **Watch the queue without spending tokens.** A shell loop calls `pr-peek` every 30 to 60 seconds and
   wakes you only when `waiting > 0`. In Claude Code run it with the Monitor tool as an until-loop:
   ```bash
@@ -1196,6 +1212,7 @@ A helm PR merges seconds after approval. There is no window to catch a mistake a
 - **An image tag exists only after its build step completes.** Some pipelines build the production image
   in a separate manual step (see `team_rules`); open the PR only after it completes, never write a
   predicted tag, or the pod will `ImagePullBackOff`.
+- **Waiting for a pipeline or a rollout:** the watch loop in ship-and-review (PO-177), never repeated `bb_pipelines` calls (PO-176).
 - **A failed pipeline is not automatically useless.** Open the steps: a failed rollout after a green image
   push means the image exists.
 - **Before merging, `git diff --name-only origin/<env> origin/<branch>`** lists only your files. Extra

@@ -24,6 +24,7 @@ A `mandatory` rule always applies. These come on top of section 3, not instead o
 
 ## 1. Getting work
 
+- **Never poll a PR or a pipeline with repeated calls (PO-176).** To wait for a merge or a build, use the watch loop in ship-and-review (PO-177).
 - **Watch the queue without spending tokens.** A shell loop calls `pr-peek` every 30 to 60 seconds and
   wakes you only when `waiting > 0`. In Claude Code run it with the Monitor tool as an until-loop:
   ```bash

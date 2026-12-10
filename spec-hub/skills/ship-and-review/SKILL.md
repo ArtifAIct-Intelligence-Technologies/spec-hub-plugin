@@ -72,6 +72,21 @@ diff that never changed.
   command: run it in your clone and report the real result; no clone means say it was not checked.
 - **After a PR merges,** call `merge_check` with the repo and PR id. One parent means squash or fast
   forward: tell the person what follows (false conflicts on the branch, release tools saying not shipped).
+- **Waiting is not polling (PO-176).** Never call `bb_pr`, `bb_pipelines`, `bb_pr_comments` or `pr_diff`
+  again and again to wait. Spec Hub answers the 4th same call within 10 minutes from the last answer
+  without asking Bitbucket. Waiting on a person (merge, approve, a build step only a lead can click): end
+  your turn and tell them the exact words to send back, e.g. "merge 470 แล้ว".
+- **Waiting on a merge or a pipeline: run the watch loop (PO-177)** in the background, not your own calls.
+  It asks Spec Hub every 2 minutes and ends when the PR is merged or declined, or the pipeline is done:
+  ```bash
+  # kind=pr&id=<PR> (2 hours max) or kind=pipeline&build=<build number> (30 minutes max: n=15)
+  n=60; q="kind=pr&repo=<repo>&id=<id>"
+  for i in $(seq "$n"); do s=$(curl -sf -H "Authorization: Bearer $SPEC_HUB_KEY" "https://spec.artifaict.team/api/watch?$q")
+    case "$s" in *'"done":true'*) echo "$s"; exit 0;; esac; sleep 120; done; echo "not done yet: $s"
+  ```
+  Claude Code: start it with the Monitor tool or a background command and wait for the notice. A tool that
+  cannot run in the background runs it as one command and waits; if the person wants to talk meanwhile,
+  end the turn instead. When it ends, report the state, the build number and the url.
 - **Landing on a release or other deploy-bound branch:** ask whether it goes by PR or direct push.
   Approval of what to land is not approval of how. Deploy config changes always go by PR.
 

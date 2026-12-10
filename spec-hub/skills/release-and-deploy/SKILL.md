@@ -84,6 +84,7 @@ A helm PR merges seconds after approval. There is no window to catch a mistake a
 - **An image tag exists only after its build step completes.** Some pipelines build the production image
   in a separate manual step (see `team_rules`); open the PR only after it completes, never write a
   predicted tag, or the pod will `ImagePullBackOff`.
+- **Waiting for a pipeline or a rollout:** the watch loop in ship-and-review (PO-177), never repeated `bb_pipelines` calls (PO-176).
 - **A failed pipeline is not automatically useless.** Open the steps: a failed rollout after a green image
   push means the image exists.
 - **Before merging, `git diff --name-only origin/<env> origin/<branch>`** lists only your files. Extra
