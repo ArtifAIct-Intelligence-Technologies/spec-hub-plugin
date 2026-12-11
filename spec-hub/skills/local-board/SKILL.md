@@ -100,6 +100,12 @@ the card refers to changes, the ticket moves in Jira. Do not re-read every card 
    its story to In Progress together. Later moves go through `jira_move` (IN DEV after the merge and dev rollout, then
    IN QA, IN UAT): preview first, `confirm: true` after they say yes. Never move a ticket backwards or into a
    PO or QA status; never ask the person to change Jira by hand while this tool exists.
+   **A comment on a Jira ticket (PO-179)** goes through the Atlassian MCP this plugin brings
+   (`atlassian`, tool `addCommentToJiraIssue`), so Jira shows "External Agent with <person>". Start the text
+   with one line naming you, e.g. "เขียนโดย Claude Code ผ่าน Spec Hub". Show the person the exact text first
+   and post only after they say yes. If that MCP is missing or asks to sign in, tell them: "พิมพ์ /mcp เลือก
+   atlassian แล้วกด Authenticate ครั้งเดียว". If it still cannot post, use `jira_comment` (Spec Hub adds the
+   first line for you; preview, then `confirm: true`).
 6. **Before you finish**, make sure everything worked out in the chat is on a card. Say which cards you
    wrote.
 

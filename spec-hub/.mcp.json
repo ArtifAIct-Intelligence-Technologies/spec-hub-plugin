@@ -3,6 +3,10 @@
     "spec-hub": {
       "type": "http",
       "url": "https://spec.artifaict.team/mcp"
+    },
+    "atlassian": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v2/mcp"
     }
   }
 }
