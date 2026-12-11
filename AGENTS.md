@@ -2,7 +2,7 @@
 
 Generated from the Spec Hub plugin skills by tools/build-kit.py. Do not edit by hand.
 
-Kit version: 1.22.6. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
+Kit version: 1.22.7. The Spec Hub MCP (and `resume`) says which kit is the latest; if it is newer, ask the person whether to
 update this file for them, and follow what the MCP says.
 
 ## Connect the Spec Hub MCP
@@ -1057,7 +1057,8 @@ the card refers to changes, the ticket moves in Jira. Do not re-read every card 
    PO or QA status; never ask the person to change Jira by hand while this tool exists.
    **A comment on a Jira ticket (PO-179)** goes through the Atlassian MCP this plugin brings
    (`atlassian`, tool `addCommentToJiraIssue`), so Jira shows "External Agent with <person>". Start the text
-   with one line naming you, e.g. "เขียนโดย Claude Code ผ่าน Spec Hub". Show the person the exact text first
+   with the line `[Spec Hub] <provider>` for the AI you are, e.g. `[Spec Hub] Claude` or `[Spec Hub] Codex`.
+   Show the person the exact text first
    and post only after they say yes. If that MCP is missing or asks to sign in, tell them: "พิมพ์ /mcp เลือก
    atlassian แล้วกด Authenticate ครั้งเดียว". If it still cannot post, use `jira_comment` (Spec Hub adds the
    first line for you; preview, then `confirm: true`).
